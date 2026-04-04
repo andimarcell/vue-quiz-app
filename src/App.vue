@@ -31,7 +31,7 @@ watch(search, () => {
           <p>{{ quiz.questions.length }} Questions</p>
         </div>
       </div> -->
-      <quiz-card v-for="quiz in quizes" :key="quiz.id"/>
+      <quiz-card v-for="quiz in quizes" :key="quiz.id" :quiz="quiz" :quizes="quizes"/>
     </section>
   </main>
 </template>
