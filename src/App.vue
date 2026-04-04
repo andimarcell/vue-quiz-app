@@ -1,3 +1,12 @@
+<script setup>
+import { ref } from "vue";
+import srcQuiz from "./data/quizes.json"; 
+
+const quizes = ref(srcQuiz);
+console.log(quizes);
+
+</script>
+
 <template>
   <main>
     <header>
@@ -7,27 +16,21 @@
       <input type="text" id="search-input">
     </header>
     <section id="quiz-container">
-      <div class="card">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3ckEBqQX9WM4wfLero55pN_J64wSgwjnb6w&s" alt="Programming">
+      <div v-for="quiz in quizes" :key="quiz.id" class="card">
+        <img :src="quiz.img" :alt="quiz.title">
         <div class="card-body">
-          <h2>Programming</h2>
-          <p>2 Questions</p>
+          <h2>{{ quiz.title }}</h2>
+          <p>{{ quiz.questions.length }} Questions</p>
         </div>
       </div>
-      <div class="card">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3ckEBqQX9WM4wfLero55pN_J64wSgwjnb6w&s" alt="Programming">
-        <div class="card-body">
-          <h2>Programming</h2>
-          <p>2 Questions</p>
-        </div>
-      </div>
+      
     </section>
   </main>
 </template>
 
 <style scoped>
 main {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -72,11 +75,11 @@ header {
   margin: 0;
 }
 
-.card body {
+.card-body {
   padding: 0 15px;
 }
 
-.card body h2 {
+.card-body h2 {
   font-weight: bold;
 }
 </style>
